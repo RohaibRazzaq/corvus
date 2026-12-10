@@ -146,10 +146,10 @@ func ProxyHost(h *store.ProxyHost) error {
 	return errs.OrNil()
 }
 
-// schemePortPathHint says what is wrong with a host or domain typed with a scheme, a port
+// SchemePortPathHint says what is wrong with a host or domain typed with a scheme, a port
 // or a path, or "" when it has none of them. schemeField and portField say whether the form
 // has its own scheme or port field to point to.
-func schemePortPathHint(s, what string, schemeField, portField bool) string {
+func SchemePortPathHint(s, what string, schemeField, portField bool) string {
 	switch {
 	case strings.Contains(s, "://"):
 		if schemeField {
@@ -176,7 +176,7 @@ func forwardHost(errs *Errors, field, host string, schemeField bool) string {
 			errs.add(field, "ipv6_unsupported", "IPv6 upstreams are not supported yet")
 		}
 	} else if !upstreamRe.MatchString(host) {
-		if hint := schemePortPathHint(host, "host name or IPv4 address", schemeField, true); hint != "" {
+		if hint := SchemePortPathHint(host, "host name or IPv4 address", schemeField, true); hint != "" {
 			errs.add(field, "invalid", "invalid upstream host %q: %s", host, hint)
 		} else {
 			errs.add(field, "invalid", "invalid upstream host %q", host)
@@ -196,7 +196,7 @@ func hostDomains(errs *Errors, in []string) []string {
 		}
 		seen[d] = true
 		if !Domain(d) {
-			if hint := schemePortPathHint(d, "domain name", false, false); hint != "" {
+			if hint := SchemePortPathHint(d, "domain name", false, false); hint != "" {
 				errs.add("domains", "invalid_domain", "invalid domain name %q: %s", d, hint)
 			} else {
 				errs.add("domains", "invalid_domain", "invalid domain name %q", d)
